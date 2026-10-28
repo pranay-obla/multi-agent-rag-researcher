@@ -1,0 +1,1801 @@
+{
+ "judge": "anthropic",
+ "modes": [
+  {
+   "mode": "routed",
+   "questions": 28,
+   "crashed": 0,
+   "ragas": {
+    "faithfulness": 0.933,
+    "answer_relevancy": 0.813,
+    "context_precision": 0.883,
+    "context_recall": 0.925,
+    "factual_recall": 0.701
+   },
+   "ragas_n": {
+    "faithfulness": 25,
+    "answer_relevancy": 25,
+    "context_precision": 25,
+    "context_recall": 25,
+    "factual_recall": 25
+   },
+   "ragas_by_kind": {
+    "research": {
+     "faithfulness": 0.924,
+     "answer_relevancy": 0.81,
+     "context_precision": 0.848,
+     "context_recall": 0.925,
+     "factual_recall": 0.706
+    },
+    "summary": {
+     "faithfulness": 0.984,
+     "answer_relevancy": 0.66,
+     "context_precision": 1.0,
+     "context_recall": 1.0,
+     "factual_recall": 0.775
+    },
+    "data": {
+     "faithfulness": 0.963,
+     "answer_relevancy": 0.931,
+     "context_precision": 1.0,
+     "context_recall": 0.958,
+     "factual_recall": 0.777
+    },
+    "multi": {
+     "faithfulness": 0.912,
+     "answer_relevancy": 0.81,
+     "context_precision": 0.908,
+     "context_recall": 0.8,
+     "factual_recall": 0.47
+    }
+   },
+   "answers": {
+    "all": {
+     "words": 272.0,
+     "citations": 3.8,
+     "verified_share": 1.0
+    },
+    "research": {
+     "words": 310.0,
+     "citations": 4.5,
+     "verified_share": 1.0
+    },
+    "summary": {
+     "words": 329.0,
+     "citations": 4.0,
+     "verified_share": 1.0
+    },
+    "data": {
+     "words": 52.0,
+     "citations": 0.0,
+     "verified_share": null
+    },
+    "multi": {
+     "words": 206.0,
+     "citations": 3.0,
+     "verified_share": 1.0
+    }
+   },
+   "unanswerable_declined": "3/3",
+   "plans_as_expected": "27/28",
+   "reference_chunks_retrieved": "24/34",
+   "ttft_s": {
+    "median": 4.32,
+    "max": 16.26
+   },
+   "total_s": {
+    "median": 7.71,
+    "max": 18.37
+   },
+   "stages_median_s": {
+    "planning": 1.41,
+    "data agent": 1.95,
+    "research agent": 6.0,
+    "summary agent": 9.6,
+    "merge": 3.29,
+    "llm": 7.25,
+    "retrieval": 0.35,
+    "web": null,
+    "sql": 0.0
+   },
+   "cost_usd": {
+    "per_question": 0.001677,
+    "total": 0.047
+   },
+   "llm_calls": {
+    "total": 77,
+    "openai": 5,
+    "anthropic": 72,
+    "fallbacks": 0,
+    "failed": 0
+   },
+   "questions_with_errors": 0,
+   "judge_errors": 0,
+   "per_question": [
+    {
+     "id": "R01",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.02,
+     "total_s": 7.34,
+     "llm_s": 6.83,
+     "retrieval_s": 0.49,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001346
+    },
+    {
+     "id": "R02",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.93,
+     "total_s": 7.8,
+     "llm_s": 6.79,
+     "retrieval_s": 0.99,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001141
+    },
+    {
+     "id": "R03",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.2,
+     "total_s": 7.01,
+     "llm_s": 6.78,
+     "retrieval_s": 0.21,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001187
+    },
+    {
+     "id": "R04",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.14,
+     "total_s": 6.76,
+     "llm_s": 6.51,
+     "retrieval_s": 0.23,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001128
+    },
+    {
+     "id": "R05",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.77,
+     "total_s": 7.22,
+     "llm_s": 6.65,
+     "retrieval_s": 0.54,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001287
+    },
+    {
+     "id": "R06",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.42,
+     "total_s": 6.15,
+     "llm_s": 5.84,
+     "retrieval_s": 0.29,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001115
+    },
+    {
+     "id": "R07",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.3,
+     "total_s": 7.82,
+     "llm_s": 7.53,
+     "retrieval_s": 0.48,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001987
+    },
+    {
+     "id": "R08",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.3,
+     "total_s": 7.63,
+     "llm_s": 7.4,
+     "retrieval_s": 0.21,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00129
+    },
+    {
+     "id": "R09",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.04,
+     "total_s": 4.41,
+     "llm_s": 4.17,
+     "retrieval_s": 0.22,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000942
+    },
+    {
+     "id": "R10",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.34,
+     "total_s": 7.54,
+     "llm_s": 7.1,
+     "retrieval_s": 0.41,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001923
+    },
+    {
+     "id": "R11",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.36,
+     "total_s": 9.2,
+     "llm_s": 8.34,
+     "retrieval_s": 0.84,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001543
+    },
+    {
+     "id": "R12",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.03,
+     "total_s": 5.88,
+     "llm_s": 5.65,
+     "retrieval_s": 0.21,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00102
+    },
+    {
+     "id": "R13",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.14,
+     "total_s": 9.36,
+     "llm_s": 8.53,
+     "retrieval_s": 1.07,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002701
+    },
+    {
+     "id": "R14",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.17,
+     "total_s": 7.22,
+     "llm_s": 7.02,
+     "retrieval_s": 0.19,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001209
+    },
+    {
+     "id": "R15",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 7.67,
+     "total_s": 10.9,
+     "llm_s": 10.38,
+     "retrieval_s": 0.73,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002959
+    },
+    {
+     "id": "R16",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.42,
+     "total_s": 6.45,
+     "llm_s": 6.15,
+     "retrieval_s": 0.29,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001175
+    },
+    {
+     "id": "R17",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 6.44,
+     "total_s": 11.6,
+     "llm_s": 11.52,
+     "retrieval_s": 0.04,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.004303
+    },
+    {
+     "id": "R18",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 8.4,
+     "total_s": 12.96,
+     "llm_s": 12.71,
+     "retrieval_s": 0.44,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002143
+    },
+    {
+     "id": "S01",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 4.03,
+     "total_s": 8.16,
+     "llm_s": 8.12,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001413
+    },
+    {
+     "id": "S02",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 5.9,
+     "total_s": 10.69,
+     "llm_s": 10.65,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001867
+    },
+    {
+     "id": "D01",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.33,
+     "total_s": 2.51,
+     "llm_s": 2.48,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000503
+    },
+    {
+     "id": "D02",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.52,
+     "total_s": 2.95,
+     "llm_s": 2.93,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000567
+    },
+    {
+     "id": "D03",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.7,
+     "total_s": 3.29,
+     "llm_s": 3.25,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000633
+    },
+    {
+     "id": "M01",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 9.15,
+     "total_s": 10.6,
+     "llm_s": 10.2,
+     "retrieval_s": 0.35,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.002028
+    },
+    {
+     "id": "M02",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 16.26,
+     "total_s": 18.37,
+     "llm_s": 18.08,
+     "retrieval_s": 0.22,
+     "web_s": 0,
+     "sql_s": 0.01,
+     "cost_usd": 0.003118
+    },
+    {
+     "id": "U01",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 9.17,
+     "total_s": 11.1,
+     "llm_s": 10.61,
+     "retrieval_s": 0.66,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002105
+    },
+    {
+     "id": "U02",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 5.9,
+     "total_s": 8.45,
+     "llm_s": 7.96,
+     "retrieval_s": 0.65,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002008
+    },
+    {
+     "id": "U03",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 6.16,
+     "total_s": 8.29,
+     "llm_s": 7.76,
+     "retrieval_s": 0.71,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002317
+    }
+   ]
+  },
+  {
+   "mode": "routed-fastoff",
+   "questions": 28,
+   "crashed": 0,
+   "ragas": {
+    "faithfulness": 0.915,
+    "answer_relevancy": 0.791,
+    "context_precision": 0.815,
+    "context_recall": 0.985,
+    "factual_recall": 0.708
+   },
+   "ragas_n": {
+    "faithfulness": 25,
+    "answer_relevancy": 25,
+    "context_precision": 25,
+    "context_recall": 25,
+    "factual_recall": 25
+   },
+   "ragas_by_kind": {
+    "research": {
+     "faithfulness": 0.937,
+     "answer_relevancy": 0.795,
+     "context_precision": 0.796,
+     "context_recall": 1.0,
+     "factual_recall": 0.727
+    },
+    "summary": {
+     "faithfulness": 0.978,
+     "answer_relevancy": 0.615,
+     "context_precision": 0.917,
+     "context_recall": 1.0,
+     "factual_recall": 0.62
+    },
+    "data": {
+     "faithfulness": 0.733,
+     "answer_relevancy": 0.935,
+     "context_precision": 1.0,
+     "context_recall": 1.0,
+     "factual_recall": 0.777
+    },
+    "multi": {
+     "faithfulness": 0.926,
+     "answer_relevancy": 0.717,
+     "context_precision": 0.61,
+     "context_recall": 0.812,
+     "factual_recall": 0.515
+    }
+   },
+   "answers": {
+    "all": {
+     "words": 266.0,
+     "citations": 3.9,
+     "verified_share": 1.0
+    },
+    "research": {
+     "words": 302.0,
+     "citations": 4.7,
+     "verified_share": 1.0
+    },
+    "summary": {
+     "words": 324.0,
+     "citations": 4.0,
+     "verified_share": 1.0
+    },
+    "data": {
+     "words": 60.0,
+     "citations": 0.0,
+     "verified_share": null
+    },
+    "multi": {
+     "words": 200.0,
+     "citations": 2.5,
+     "verified_share": 1.0
+    }
+   },
+   "unanswerable_declined": "3/3",
+   "plans_as_expected": "26/28",
+   "reference_chunks_retrieved": "27/34",
+   "ttft_s": {
+    "median": 6.07,
+    "max": 15.71
+   },
+   "total_s": {
+    "median": 9.0,
+    "max": 19.83
+   },
+   "stages_median_s": {
+    "planning": 1.55,
+    "data agent": 2.12,
+    "research agent": 7.2,
+    "summary agent": 9.28,
+    "merge": 4.2,
+    "llm": 8.64,
+    "retrieval": 0.62,
+    "web": null,
+    "sql": 0.0
+   },
+   "cost_usd": {
+    "per_question": 0.002169,
+    "total": 0.0607
+   },
+   "llm_calls": {
+    "total": 102,
+    "openai": 14,
+    "anthropic": 88,
+    "fallbacks": 0,
+    "failed": 0
+   },
+   "questions_with_errors": 0,
+   "judge_errors": 0,
+   "per_question": [
+    {
+     "id": "R01",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.62,
+     "total_s": 8.95,
+     "llm_s": 7.43,
+     "retrieval_s": 2.96,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001931
+    },
+    {
+     "id": "R02",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.88,
+     "total_s": 6.77,
+     "llm_s": 6.5,
+     "retrieval_s": 0.25,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001257
+    },
+    {
+     "id": "R03",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 7.82,
+     "total_s": 10.67,
+     "llm_s": 9.75,
+     "retrieval_s": 0.87,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002248
+    },
+    {
+     "id": "R04",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.3,
+     "total_s": 8.01,
+     "llm_s": 7.39,
+     "retrieval_s": 1.1,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001871
+    },
+    {
+     "id": "R05",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.0,
+     "total_s": 7.7,
+     "llm_s": 7.08,
+     "retrieval_s": 0.8,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001786
+    },
+    {
+     "id": "R06",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.76,
+     "total_s": 8.13,
+     "llm_s": 7.48,
+     "retrieval_s": 0.83,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001639
+    },
+    {
+     "id": "R07",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.26,
+     "total_s": 10.01,
+     "llm_s": 9.49,
+     "retrieval_s": 0.75,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.003263
+    },
+    {
+     "id": "R08",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 7.19,
+     "total_s": 11.63,
+     "llm_s": 11.02,
+     "retrieval_s": 0.78,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.003495
+    },
+    {
+     "id": "R09",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.33,
+     "total_s": 6.49,
+     "llm_s": 5.92,
+     "retrieval_s": 0.53,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001147
+    },
+    {
+     "id": "R10",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.39,
+     "total_s": 8.7,
+     "llm_s": 8.18,
+     "retrieval_s": 0.92,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002413
+    },
+    {
+     "id": "R11",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.77,
+     "total_s": 7.8,
+     "llm_s": 7.48,
+     "retrieval_s": 0.47,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001975
+    },
+    {
+     "id": "R12",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.98,
+     "total_s": 9.01,
+     "llm_s": 8.49,
+     "retrieval_s": 1.14,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002672
+    },
+    {
+     "id": "R13",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.14,
+     "total_s": 9.59,
+     "llm_s": 9.21,
+     "retrieval_s": 0.53,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001799
+    },
+    {
+     "id": "R14",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.07,
+     "total_s": 8.27,
+     "llm_s": 7.99,
+     "retrieval_s": 0.48,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001982
+    },
+    {
+     "id": "R15",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 8.6,
+     "total_s": 11.04,
+     "llm_s": 10.47,
+     "retrieval_s": 0.74,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001911
+    },
+    {
+     "id": "R16",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.66,
+     "total_s": 9.62,
+     "llm_s": 9.26,
+     "retrieval_s": 0.62,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001978
+    },
+    {
+     "id": "R17",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 7.31,
+     "total_s": 12.09,
+     "llm_s": 12.02,
+     "retrieval_s": 0.03,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001992
+    },
+    {
+     "id": "R18",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.83,
+     "total_s": 11.59,
+     "llm_s": 11.23,
+     "retrieval_s": 0.55,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002455
+    },
+    {
+     "id": "S01",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 4.44,
+     "total_s": 9.0,
+     "llm_s": 8.94,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001543
+    },
+    {
+     "id": "S02",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 11.91,
+     "total_s": 16.19,
+     "llm_s": 16.03,
+     "retrieval_s": 0.13,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00663
+    },
+    {
+     "id": "D01",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.93,
+     "total_s": 3.08,
+     "llm_s": 3.04,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000506
+    },
+    {
+     "id": "D02",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.44,
+     "total_s": 3.01,
+     "llm_s": 2.97,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000582
+    },
+    {
+     "id": "D03",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.7,
+     "total_s": 3.3,
+     "llm_s": 3.26,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.00063
+    },
+    {
+     "id": "M01",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 12.93,
+     "total_s": 14.14,
+     "llm_s": 13.74,
+     "retrieval_s": 0.31,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.002859
+    },
+    {
+     "id": "M02",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 15.71,
+     "total_s": 19.83,
+     "llm_s": 19.51,
+     "retrieval_s": 0.25,
+     "web_s": 0,
+     "sql_s": 0.01,
+     "cost_usd": 0.003113
+    },
+    {
+     "id": "U01",
+     "kind": "unanswerable",
+     "plan": "summary",
+     "ttft_s": 7.34,
+     "total_s": 11.97,
+     "llm_s": 11.9,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002156
+    },
+    {
+     "id": "U02",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 6.0,
+     "total_s": 7.83,
+     "llm_s": 7.41,
+     "retrieval_s": 0.66,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001864
+    },
+    {
+     "id": "U03",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 7.12,
+     "total_s": 9.41,
+     "llm_s": 8.8,
+     "retrieval_s": 0.78,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.003024
+    }
+   ]
+  },
+  {
+   "mode": "openai",
+   "questions": 28,
+   "crashed": 0,
+   "ragas": {
+    "faithfulness": 0.949,
+    "answer_relevancy": 0.788,
+    "context_precision": 0.897,
+    "context_recall": 0.887,
+    "factual_recall": 0.66
+   },
+   "ragas_n": {
+    "faithfulness": 25,
+    "answer_relevancy": 25,
+    "context_precision": 25,
+    "context_recall": 25,
+    "factual_recall": 25
+   },
+   "ragas_by_kind": {
+    "research": {
+     "faithfulness": 0.981,
+     "answer_relevancy": 0.797,
+     "context_precision": 0.877,
+     "context_recall": 0.906,
+     "factual_recall": 0.671
+    },
+    "summary": {
+     "faithfulness": 0.984,
+     "answer_relevancy": 0.608,
+     "context_precision": 1.0,
+     "context_recall": 1.0,
+     "factual_recall": 0.745
+    },
+    "data": {
+     "faithfulness": 0.704,
+     "answer_relevancy": 0.848,
+     "context_precision": 1.0,
+     "context_recall": 0.792,
+     "factual_recall": 0.667
+    },
+    "multi": {
+     "faithfulness": 1.0,
+     "answer_relevancy": 0.791,
+     "context_precision": 0.819,
+     "context_recall": 0.75,
+     "factual_recall": 0.47
+    }
+   },
+   "answers": {
+    "all": {
+     "words": 164.0,
+     "citations": 2.8,
+     "verified_share": 1.0
+    },
+    "research": {
+     "words": 177.0,
+     "citations": 3.2,
+     "verified_share": 1.0
+    },
+    "summary": {
+     "words": 328.0,
+     "citations": 5.0,
+     "verified_share": 1.0
+    },
+    "data": {
+     "words": 48.0,
+     "citations": 0.0,
+     "verified_share": null
+    },
+    "multi": {
+     "words": 54.0,
+     "citations": 1.0,
+     "verified_share": 1.0
+    }
+   },
+   "unanswerable_declined": "3/3",
+   "plans_as_expected": "23/28",
+   "reference_chunks_retrieved": "25/34",
+   "ttft_s": {
+    "median": 4.19,
+    "max": 15.57
+   },
+   "total_s": {
+    "median": 6.75,
+    "max": 18.72
+   },
+   "stages_median_s": {
+    "planning": 1.56,
+    "data agent": 3.46,
+    "research agent": 4.0,
+    "summary agent": 7.39,
+    "merge": 3.62,
+    "llm": 6.25,
+    "retrieval": 0.22,
+    "web": null,
+    "sql": 0.0
+   },
+   "cost_usd": {
+    "per_question": 0.000948,
+    "total": 0.0265
+   },
+   "llm_calls": {
+    "total": 76,
+    "openai": 76,
+    "anthropic": 0,
+    "fallbacks": 0,
+    "failed": 0
+   },
+   "questions_with_errors": 0,
+   "judge_errors": 0,
+   "per_question": [
+    {
+     "id": "R01",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.4,
+     "total_s": 5.14,
+     "llm_s": 4.54,
+     "retrieval_s": 0.58,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000542
+    },
+    {
+     "id": "R02",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 4.27,
+     "total_s": 8.66,
+     "llm_s": 8.62,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001252
+    },
+    {
+     "id": "R03",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.2,
+     "total_s": 5.89,
+     "llm_s": 5.64,
+     "retrieval_s": 0.22,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000557
+    },
+    {
+     "id": "R04",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.93,
+     "total_s": 5.23,
+     "llm_s": 4.72,
+     "retrieval_s": 0.47,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001001
+    },
+    {
+     "id": "R05",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.74,
+     "total_s": 6.31,
+     "llm_s": 5.82,
+     "retrieval_s": 0.45,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001228
+    },
+    {
+     "id": "R06",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 4.17,
+     "total_s": 7.95,
+     "llm_s": 7.91,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00137
+    },
+    {
+     "id": "R07",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.37,
+     "total_s": 5.26,
+     "llm_s": 4.99,
+     "retrieval_s": 0.24,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000518
+    },
+    {
+     "id": "R08",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.65,
+     "total_s": 6.38,
+     "llm_s": 6.16,
+     "retrieval_s": 0.2,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000634
+    },
+    {
+     "id": "R09",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 2.21,
+     "total_s": 2.96,
+     "llm_s": 2.74,
+     "retrieval_s": 0.2,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000381
+    },
+    {
+     "id": "R10",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.42,
+     "total_s": 7.83,
+     "llm_s": 7.32,
+     "retrieval_s": 0.49,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001009
+    },
+    {
+     "id": "R11",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.06,
+     "total_s": 7.5,
+     "llm_s": 7.11,
+     "retrieval_s": 0.36,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000604
+    },
+    {
+     "id": "R12",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.55,
+     "total_s": 5.94,
+     "llm_s": 5.71,
+     "retrieval_s": 0.21,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000561
+    },
+    {
+     "id": "R13",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 2.93,
+     "total_s": 5.31,
+     "llm_s": 4.95,
+     "retrieval_s": 0.36,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000535
+    },
+    {
+     "id": "R14",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 2.78,
+     "total_s": 4.74,
+     "llm_s": 4.5,
+     "retrieval_s": 0.22,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000575
+    },
+    {
+     "id": "R15",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 4.87,
+     "total_s": 9.23,
+     "llm_s": 9.2,
+     "retrieval_s": 0.01,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001397
+    },
+    {
+     "id": "R16",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.66,
+     "total_s": 5.88,
+     "llm_s": 5.62,
+     "retrieval_s": 0.24,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000533
+    },
+    {
+     "id": "R17",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 5.4,
+     "total_s": 8.6,
+     "llm_s": 8.56,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001669
+    },
+    {
+     "id": "R18",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 8.28,
+     "total_s": 10.81,
+     "llm_s": 10.17,
+     "retrieval_s": 0.59,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001977
+    },
+    {
+     "id": "S01",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 4.46,
+     "total_s": 9.14,
+     "llm_s": 9.1,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001415
+    },
+    {
+     "id": "S02",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 6.11,
+     "total_s": 10.52,
+     "llm_s": 10.48,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001794
+    },
+    {
+     "id": "D01",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.71,
+     "total_s": 3.09,
+     "llm_s": 3.06,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000236
+    },
+    {
+     "id": "D02",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 3.03,
+     "total_s": 3.7,
+     "llm_s": 3.67,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.00029
+    },
+    {
+     "id": "D03",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 4.03,
+     "total_s": 4.91,
+     "llm_s": 4.87,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000292
+    },
+    {
+     "id": "M01",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 10.0,
+     "total_s": 10.46,
+     "llm_s": 10.19,
+     "retrieval_s": 0.22,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000843
+    },
+    {
+     "id": "M02",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 15.57,
+     "total_s": 18.72,
+     "llm_s": 18.4,
+     "retrieval_s": 0.27,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.001234
+    },
+    {
+     "id": "U01",
+     "kind": "unanswerable",
+     "plan": "summary",
+     "ttft_s": 5.34,
+     "total_s": 7.65,
+     "llm_s": 7.61,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00149
+    },
+    {
+     "id": "U02",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 6.33,
+     "total_s": 7.74,
+     "llm_s": 7.05,
+     "retrieval_s": 0.66,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001129
+    },
+    {
+     "id": "U03",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 6.15,
+     "total_s": 7.11,
+     "llm_s": 6.34,
+     "retrieval_s": 0.73,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001481
+    }
+   ]
+  },
+  {
+   "mode": "anthropic",
+   "questions": 28,
+   "crashed": 0,
+   "ragas": {
+    "faithfulness": 0.924,
+    "answer_relevancy": 0.826,
+    "context_precision": 0.891,
+    "context_recall": 0.924,
+    "factual_recall": 0.743
+   },
+   "ragas_n": {
+    "faithfulness": 25,
+    "answer_relevancy": 25,
+    "context_precision": 25,
+    "context_recall": 25,
+    "factual_recall": 25
+   },
+   "ragas_by_kind": {
+    "research": {
+     "faithfulness": 0.947,
+     "answer_relevancy": 0.839,
+     "context_precision": 0.879,
+     "context_recall": 0.933,
+     "factual_recall": 0.731
+    },
+    "summary": {
+     "faithfulness": 0.95,
+     "answer_relevancy": 0.639,
+     "context_precision": 1.0,
+     "context_recall": 1.0,
+     "factual_recall": 0.9
+    },
+    "data": {
+     "faithfulness": 0.732,
+     "answer_relevancy": 0.898,
+     "context_precision": 1.0,
+     "context_recall": 0.958,
+     "factual_recall": 0.833
+    },
+    "multi": {
+     "faithfulness": 0.978,
+     "answer_relevancy": 0.791,
+     "context_precision": 0.733,
+     "context_recall": 0.713,
+     "factual_recall": 0.565
+    }
+   },
+   "answers": {
+    "all": {
+     "words": 283.0,
+     "citations": 4.7,
+     "verified_share": 1.0
+    },
+    "research": {
+     "words": 313.0,
+     "citations": 5.3,
+     "verified_share": 1.0
+    },
+    "summary": {
+     "words": 394.0,
+     "citations": 9.0,
+     "verified_share": 1.0
+    },
+    "data": {
+     "words": 65.0,
+     "citations": 0.0,
+     "verified_share": null
+    },
+    "multi": {
+     "words": 235.0,
+     "citations": 2.0,
+     "verified_share": 1.0
+    }
+   },
+   "unanswerable_declined": "3/3",
+   "plans_as_expected": "27/28",
+   "reference_chunks_retrieved": "23/34",
+   "ttft_s": {
+    "median": 4.55,
+    "max": 14.97
+   },
+   "total_s": {
+    "median": 7.65,
+    "max": 16.68
+   },
+   "stages_median_s": {
+    "planning": 1.4,
+    "data agent": 2.59,
+    "research agent": 5.57,
+    "summary agent": 9.63,
+    "merge": 3.62,
+    "llm": 7.37,
+    "retrieval": 0.3,
+    "web": 3.29,
+    "sql": 0.0
+   },
+   "cost_usd": {
+    "per_question": 0.001981,
+    "total": 0.0555
+   },
+   "llm_calls": {
+    "total": 81,
+    "openai": 0,
+    "anthropic": 81,
+    "fallbacks": 0,
+    "failed": 0
+   },
+   "questions_with_errors": 0,
+   "judge_errors": 0,
+   "per_question": [
+    {
+     "id": "R01",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.87,
+     "total_s": 8.38,
+     "llm_s": 7.85,
+     "retrieval_s": 0.5,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001244
+    },
+    {
+     "id": "R02",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.15,
+     "total_s": 7.1,
+     "llm_s": 6.67,
+     "retrieval_s": 0.41,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001213
+    },
+    {
+     "id": "R03",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.22,
+     "total_s": 6.45,
+     "llm_s": 6.04,
+     "retrieval_s": 0.39,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001153
+    },
+    {
+     "id": "R04",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.15,
+     "total_s": 4.85,
+     "llm_s": 4.6,
+     "retrieval_s": 0.23,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001009
+    },
+    {
+     "id": "R05",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.84,
+     "total_s": 6.98,
+     "llm_s": 6.75,
+     "retrieval_s": 0.2,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00134
+    },
+    {
+     "id": "R06",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.67,
+     "total_s": 7.27,
+     "llm_s": 7.03,
+     "retrieval_s": 0.22,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001211
+    },
+    {
+     "id": "R07",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 6.2,
+     "total_s": 10.59,
+     "llm_s": 9.78,
+     "retrieval_s": 0.77,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.004049
+    },
+    {
+     "id": "R08",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.1,
+     "total_s": 7.72,
+     "llm_s": 7.49,
+     "retrieval_s": 0.21,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001247
+    },
+    {
+     "id": "R09",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.04,
+     "total_s": 4.22,
+     "llm_s": 3.93,
+     "retrieval_s": 0.26,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.000898
+    },
+    {
+     "id": "R10",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 5.48,
+     "total_s": 8.09,
+     "llm_s": 7.38,
+     "retrieval_s": 0.67,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001814
+    },
+    {
+     "id": "R11",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.14,
+     "total_s": 7.27,
+     "llm_s": 7.05,
+     "retrieval_s": 0.2,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001344
+    },
+    {
+     "id": "R12",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.55,
+     "total_s": 5.78,
+     "llm_s": 5.46,
+     "retrieval_s": 0.3,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001086
+    },
+    {
+     "id": "R13",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.8,
+     "total_s": 7.58,
+     "llm_s": 7.35,
+     "retrieval_s": 0.21,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001127
+    },
+    {
+     "id": "R14",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 4.43,
+     "total_s": 8.24,
+     "llm_s": 7.88,
+     "retrieval_s": 0.34,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001377
+    },
+    {
+     "id": "R15",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 8.73,
+     "total_s": 11.63,
+     "llm_s": 10.98,
+     "retrieval_s": 0.62,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002451
+    },
+    {
+     "id": "R16",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 3.09,
+     "total_s": 6.01,
+     "llm_s": 5.72,
+     "retrieval_s": 0.27,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.00112
+    },
+    {
+     "id": "R17",
+     "kind": "research",
+     "plan": "summary",
+     "ttft_s": 7.57,
+     "total_s": 11.87,
+     "llm_s": 11.81,
+     "retrieval_s": 0.03,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.003232
+    },
+    {
+     "id": "R18",
+     "kind": "research",
+     "plan": "research",
+     "ttft_s": 9.49,
+     "total_s": 14.24,
+     "llm_s": 10.79,
+     "retrieval_s": 1.14,
+     "web_s": 2.77,
+     "sql_s": 0,
+     "cost_usd": 0.003451
+    },
+    {
+     "id": "S01",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 3.67,
+     "total_s": 8.01,
+     "llm_s": 7.96,
+     "retrieval_s": 0.02,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.002607
+    },
+    {
+     "id": "S02",
+     "kind": "summary",
+     "plan": "summary",
+     "ttft_s": 6.27,
+     "total_s": 10.94,
+     "llm_s": 10.87,
+     "retrieval_s": 0.04,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.005532
+    },
+    {
+     "id": "D01",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.82,
+     "total_s": 2.92,
+     "llm_s": 2.89,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000504
+    },
+    {
+     "id": "D02",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.77,
+     "total_s": 3.29,
+     "llm_s": 3.27,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000605
+    },
+    {
+     "id": "D03",
+     "kind": "data",
+     "plan": "data",
+     "ttft_s": 2.94,
+     "total_s": 3.65,
+     "llm_s": 3.62,
+     "retrieval_s": 0,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.000689
+    },
+    {
+     "id": "M01",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 12.5,
+     "total_s": 14.21,
+     "llm_s": 13.63,
+     "retrieval_s": 0.51,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.002736
+    },
+    {
+     "id": "M02",
+     "kind": "multi",
+     "plan": "data+research",
+     "ttft_s": 14.97,
+     "total_s": 16.68,
+     "llm_s": 16.37,
+     "retrieval_s": 0.26,
+     "web_s": 0,
+     "sql_s": 0.0,
+     "cost_usd": 0.002488
+    },
+    {
+     "id": "U01",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 9.93,
+     "total_s": 13.09,
+     "llm_s": 12.24,
+     "retrieval_s": 0.97,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.005875
+    },
+    {
+     "id": "U02",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 10.89,
+     "total_s": 13.03,
+     "llm_s": 9.17,
+     "retrieval_s": 0.43,
+     "web_s": 3.82,
+     "sql_s": 0,
+     "cost_usd": 0.003015
+    },
+    {
+     "id": "U03",
+     "kind": "unanswerable",
+     "plan": "research",
+     "ttft_s": 5.31,
+     "total_s": 6.91,
+     "llm_s": 6.4,
+     "retrieval_s": 0.49,
+     "web_s": 0,
+     "sql_s": 0,
+     "cost_usd": 0.001062
+    }
+   ]
+  }
+ ]
+}

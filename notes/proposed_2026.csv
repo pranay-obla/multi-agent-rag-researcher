@@ -1,0 +1,11 @@
+arxiv_id,topic,expected_title
+2610.17953,reasoning,Agent-Reflex: Teaching Language Agents to Act Reflectively
+2603.15726,rag,MiroThinker-1.7 & H1: Towards Heavy-Duty Research Agents via Verification
+2609.02750,multi-agent,Bilevel Coordinated Reflection: A Game-Theoretic Approach to Multi-Agent LLM Systems
+2606.24775,memory,Are We Ready For An Agent-Native Memory System?
+2603.13594,benchmarks,EnterpriseOps-Gym: Environments and Evaluations for Stateful Agentic Planning and Tool Use in Enterprise Settings
+2605.09131,tool-use,MCP-Cosmos: World Model-Augmented Agents for Complex Task Execution in MCP Environments
+2602.03442,rag,A-RAG: Scaling Agentic Retrieval-Augmented Generation via Hierarchical Retrieval Interfaces
+2607.23884,tool-use,A Comparative Study of MCP and A2A for Inter-Agent Coordination in LLM-Based Systems
+2608.21500,safety,SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation
+2603.03194,coding,BeyondSWE: Can Current Code Agent Survive Beyond Single-Repo Bug Fixing?

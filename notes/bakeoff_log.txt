@@ -1,0 +1,135 @@
+routing   gpt-6-luna         0.82s research (want research)
+routing   gpt-6-luna         1.03s research (want research)
+routing   gpt-6-luna         0.87s research (want research)
+routing   gpt-6-luna         0.93s research (want research)
+routing   gpt-6-luna         1.05s data (want data)
+routing   gpt-6-luna         0.84s data (want data)
+routing   gpt-6-luna         0.65s data (want data)
+routing   gpt-6-luna         0.69s data (want data)
+routing   gpt-6-luna         0.87s summary (want summary)
+routing   gpt-6-luna         0.64s summary (want summary)
+routing   gpt-6-luna         0.64s summary (want summary)
+routing   gpt-6-luna         0.80s summary (want summary)
+routing   claude-haiku-5-5   0.77s research (want research)
+routing   claude-haiku-5-5   0.48s research (want research)
+routing   claude-haiku-5-5   0.45s research (want research)
+routing   claude-haiku-5-5   0.61s research (want research)
+routing   claude-haiku-5-5   1.19s data (want data)
+routing   claude-haiku-5-5   0.72s data (want data)
+routing   claude-haiku-5-5   0.52s data (want data)
+routing   claude-haiku-5-5   0.46s data (want data)
+routing   claude-haiku-5-5   0.54s summary (want summary)
+routing   claude-haiku-5-5   0.50s summary (want summary)
+routing   claude-haiku-5-5   0.59s summary (want summary)
+routing   claude-haiku-5-5   1.11s summary (want summary)
+data      gpt-6-luna          1.1s correct=True | How many papers in the corpus are about RAG?
+data      gpt-6-luna          1.5s correct=True | Which papers did Shunyu Yao co-author? Give titles
+data      gpt-6-luna          1.4s correct=True | How many papers were published each year?
+data      gpt-6-luna          2.1s correct=True | Which paper has the most authors, and how many?
+data      gpt-6-luna          1.0s correct=True | What is the average page count of the coding paper
+data      claude-haiku-5-5    0.7s correct=True | How many papers in the corpus are about RAG?
+data      claude-haiku-5-5    0.9s correct=True | Which papers did Shunyu Yao co-author? Give titles
+data      claude-haiku-5-5    0.9s correct=True | How many papers were published each year?
+data      claude-haiku-5-5    0.7s correct=True | Which paper has the most authors, and how many?
+data      claude-haiku-5-5    1.0s correct=True | What is the average page count of the coding paper
+research  gpt-6-luna          6.1s cites=5 invalid=0 | How does ReAct interleave reasoning traces and act
+research  gpt-6-luna          4.1s cites=4 invalid=0 | How does Self-RAG decide when to retrieve, and how
+research  gpt-6-luna          6.2s cites=4 invalid=0 | What failure modes did the 'Why Do Multi-Agent LLM
+research  gpt-6-luna          4.6s cites=3 invalid=0 | How does RAGAS measure faithfulness and answer rel
+research  gpt-6-luna          4.4s cites=4 invalid=0 | What is the lost-in-the-middle effect and what cau
+research  gpt-6-luna          3.9s cites=6 invalid=0 | How do MCP and A2A differ for coordinating agents?
+research  gpt-6-luna          8.2s cites=2 invalid=0 | How does Toolformer decide whether an API call is 
+research  gpt-6-luna          2.3s cites=0 invalid=0 | What did OpenAI announce at its October 2026 DevDa
+research  claude-haiku-5-5    5.8s cites=9 invalid=0 | How does ReAct interleave reasoning traces and act
+research  claude-haiku-5-5    5.2s cites=9 invalid=0 | How does Self-RAG decide when to retrieve, and how
+research  claude-haiku-5-5    5.3s cites=5 invalid=0 | What failure modes did the 'Why Do Multi-Agent LLM
+research  claude-haiku-5-5    5.6s cites=9 invalid=0 | How does RAGAS measure faithfulness and answer rel
+research  claude-haiku-5-5    3.9s cites=5 invalid=0 | What is the lost-in-the-middle effect and what cau
+research  claude-haiku-5-5    5.8s cites=7 invalid=0 | How do MCP and A2A differ for coordinating agents?
+research  claude-haiku-5-5    4.5s cites=6 invalid=0 | How does Toolformer decide whether an API call is 
+research  claude-haiku-5-5    2.4s cites=1 invalid=0 | What did OpenAI announce at its October 2026 DevDa
+summary   gpt-6-luna          8.5s in=10928 cites=8 invalid=0 | 2210.03629
+summary   gpt-6-luna          8.2s in=7258 cites=7 invalid=0 | 2309.11495
+summary   gpt-6-luna          7.2s in=7896 cites=4 invalid=3 | 2607.23884
+summary   claude-haiku-5-5    6.1s in=15621 cites=10 invalid=10 | 2210.03629
+summary   claude-haiku-5-5    6.6s in=10898 cites=11 invalid=11 | 2309.11495
+summary   claude-haiku-5-5    6.4s in=13144 cites=13 invalid=8 | 2607.23884
+
+{
+ "research/gpt-6-luna": {
+  "n": 8,
+  "median_ttft_s": 2.8899999999999997,
+  "median_total_s": 4.535,
+  "avg_output_tokens": 418,
+  "cost_per_call_usd": 0.0004,
+  "citations": 28,
+  "invalid_citations": 0,
+  "sentence_coverage": 0.48,
+  "declined_unanswerable": true
+ },
+ "research/claude-haiku-5-5": {
+  "n": 8,
+  "median_ttft_s": 2.605,
+  "median_total_s": 5.275,
+  "avg_output_tokens": 1068,
+  "cost_per_call_usd": 0.00083,
+  "citations": 51,
+  "invalid_citations": 0,
+  "sentence_coverage": 0.51,
+  "declined_unanswerable": true
+ },
+ "summary/gpt-6-luna": {
+  "n": 3,
+  "median_ttft_s": 3.15,
+  "median_total_s": 8.25,
+  "avg_output_tokens": 752,
+  "cost_per_call_usd": 0.00125,
+  "citations": 19,
+  "invalid_citations": 3,
+  "sentence_coverage": 0.29,
+  "structured": 3
+ },
+ "summary/claude-haiku-5-5": {
+  "n": 3,
+  "median_ttft_s": 2.41,
+  "median_total_s": 6.44,
+  "avg_output_tokens": 1443,
+  "cost_per_call_usd": 0.00204,
+  "citations": 34,
+  "invalid_citations": 29,
+  "sentence_coverage": 0.49,
+  "structured": 3
+ },
+ "data/gpt-6-luna": {
+  "n": 5,
+  "median_ttft_s": 1.05,
+  "median_total_s": 1.42,
+  "avg_output_tokens": 69,
+  "cost_per_call_usd": 9e-05,
+  "correct": 5
+ },
+ "data/claude-haiku-5-5": {
+  "n": 5,
+  "median_ttft_s": 0.64,
+  "median_total_s": 0.86,
+  "avg_output_tokens": 55,
+  "cost_per_call_usd": 0.00013,
+  "correct": 5
+ },
+ "routing/gpt-6-luna": {
+  "n": 12,
+  "median_ttft_s": 0.83,
+  "median_total_s": 1.06,
+  "avg_output_tokens": 25,
+  "cost_per_call_usd": 3e-05,
+  "correct": 12
+ },
+ "routing/claude-haiku-5-5": {
+  "n": 12,
+  "median_ttft_s": 0.565,
+  "median_total_s": 0.8,
+  "avg_output_tokens": 52,
+  "cost_per_call_usd": 5e-05,
+  "correct": 12
+ }
+}

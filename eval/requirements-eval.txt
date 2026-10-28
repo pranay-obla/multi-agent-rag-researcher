@@ -1,0 +1,14 @@
+# Scoring environment for eval/score.py only; the app never installs this.
+# Every installed package with its exact version: eval/requirements-eval.lock (pip freeze).
+ragas==0.4.3  # latest release (2026-01-13)
+# ragas 0.4.3 imports langchain_community.chat_models.vertexai, which 0.4.1 still has and 0.4.2
+# (2026-05-22, released after ragas) removed. ragas declares langchain-community with no version limit.
+langchain-community==0.4.1
+# What pip resolved alongside the two pins above. instructor 1.3.2 cannot parse Anthropic thinking
+# blocks, so eval/score.py turns thinking off for the Haiku judge.
+instructor==1.3.2
+anthropic==2.1.0
+openai==1.109.1
+datasets==5.1.0
+pydantic==2.14.1
+python-dotenv==1.2.4

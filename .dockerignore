@@ -1,0 +1,16 @@
+.env
+data/pdfs/
+chroma_index_old/
+data/chunks.jsonl
+data/chunk_report.json
+data/arxiv_metadata.json
+notes/
+tests/
+docs/
+eval/
+*.zip
+.claude/
+.git/
+.pytest_cache/
+**/__pycache__/
+.DS_Store

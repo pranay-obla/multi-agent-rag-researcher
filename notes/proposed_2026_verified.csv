@@ -1,0 +1,11 @@
+arxiv_id,topic,title_match,official_title,first_author,n_authors,published,primary_category,comment
+2610.17953,reasoning,1.00,Agent-Reflex: Teaching Language Agents to Act Reflectively,Guanting Dong,12,2026-10-13,cs.CL,Working in progress
+2603.15726,rag,1.00,MiroThinker-1.7 & H1: Towards Heavy-Duty Research Agents via Verification, MiroMind Team,44,2026-03-16,cs.CL,23 pages
+2609.02750,multi-agent,1.00,Bilevel Coordinated Reflection: A Game-Theoretic Approach to Multi-Agent LLM Systems,Yihang Chen,6,2026-09-02,cs.AI,
+2606.24775,memory,1.00,Are We Ready For An Agent-Native Memory System?,Wei Zhou,8,2026-06-23,cs.CL,Paper list available at: https://github.com/OpenDataBox/awesome-agent-memory. Source code available at: https://github.com/OpenDataBox/MemoryData
+2603.13594,benchmarks,1.00,EnterpriseOps-Gym: Environments and Evaluations for Stateful Agentic Planning and Tool Use in Enterprise Settings,Shiva Krishna Reddy Malay,9,2026-03-13,cs.AI,
+2605.09131,tool-use,1.00,MCP-Cosmos: World Model-Augmented Agents for Complex Task Execution in MCP Environments,Giridhar Ganapavarapu,2,2026-05-09,cs.AI,
+2602.03442,rag,1.00,A-RAG: Scaling Agentic Retrieval-Augmented Generation via Hierarchical Retrieval Interfaces,Mingxuan Du,7,2026-02-03,cs.CL,"18 pages, 8 figures"
+2607.23884,tool-use,1.00,A Comparative Study of MCP and A2A for Inter-Agent Coordination in LLM-Based Systems,Ionut Predoaia,5,2026-07-26,cs.MA,18 pages
+2608.21500,safety,1.00,SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation,Yibo Peng,4,2026-08-21,cs.CR,EMNLP 2026 (main conference)
+2603.03194,coding,1.00,BeyondSWE: Can Current Code Agent Survive Beyond Single-Repo Bug Fixing?,Guoxin Chen,15,2026-03-03,cs.CL,Benchmark: https://huggingface.co/datasets/AweAI-Team/BeyondSWE. Repo: https://github.com/AweAI-Team/BeyondSWE. Scaffold: https://github.com/AweAI-Team/AweAgent

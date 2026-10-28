@@ -1,0 +1,21 @@
+# What `gcloud builds submit` must NOT upload to Cloud Build (it uploads everything else in this folder).
+# Secrets
+.env
+# Large or generated inputs the container doesn't need (the Dockerfile copies only what it needs)
+data/pdfs/
+chroma_index_old/
+data/chunks.jsonl
+data/chunk_report.json
+data/arxiv_metadata.json
+notes/
+tests/
+docs/
+eval/
+*.zip
+# Local tooling and caches
+.claude/
+.git/
+.gitignore
+.pytest_cache/
+**/__pycache__/
+.DS_Store

@@ -1,0 +1,95 @@
+arxiv_id,topic,title_match,official_title,first_author,n_authors,published,primary_category,comment
+2201.11903,reasoning,1.00,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,Jason Wei,9,2022-01-28,cs.CL,
+2203.11171,reasoning,1.00,Self-Consistency Improves Chain of Thought Reasoning in Language Models,Xuezhi Wang,8,2022-03-21,cs.CL,Published at ICLR 2023. V2: added PaLM results; V3: added UL2 results; V4: camera ready version at ICLR 2023
+2205.11916,reasoning,1.00,Large Language Models are Zero-Shot Reasoners,Takeshi Kojima,5,2022-05-24,cs.CL,Accepted to NeurIPS2022. Our code is available at https://github.com/kojima-takeshi188/zero_shot_cot
+2210.03629,reasoning,1.00,ReAct: Synergizing Reasoning and Acting in Language Models,Shunyu Yao,7,2022-10-06,cs.CL,v3 is the ICLR camera ready version with some typos fixed. Project site with code: https://react-lm.github.io
+2305.10601,reasoning,1.00,Tree of Thoughts: Deliberate Problem Solving with Large Language Models,Shunyu Yao,7,2023-05-17,cs.CL,NeurIPS 2023 camera ready version. Code repo with all prompts: https://github.com/princeton-nlp/tree-of-thought-llm
+2303.11366,reasoning,1.00,Reflexion: Language Agents with Verbal Reinforcement Learning,Noah Shinn,6,2023-03-20,cs.AI,v4 contains a few additional experiments
+2303.17651,reasoning,1.00,Self-Refine: Iterative Refinement with Self-Feedback,Aman Madaan,16,2023-03-30,cs.CL,"Code, data, and demo at https://selfrefine.info/"
+2310.04406,reasoning,1.00,Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models,Andy Zhou,5,2023-10-06,cs.AI,Code at https://github.com/lapisrocks/LanguageAgentTreeSearch
+2305.11738,reasoning,1.00,CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing,Zhibin Gou,7,2023-05-19,cs.CL,ICLR 2024
+2309.11495,reasoning,1.00,Chain-of-Verification Reduces Hallucination in Large Language Models,Shehzaad Dhuliawala,7,2023-09-20,cs.CL,
+2112.09332,tool-use,1.00,WebGPT: Browser-assisted question-answering with human feedback,Reiichiro Nakano,18,2021-12-17,cs.CL,32 pages
+2205.00445,tool-use,1.00,"MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning",Ehud Karpas,17,2022-05-01,cs.CL,
+2211.10435,tool-use,1.00,PAL: Program-aided Language Models,Luyu Gao,8,2022-11-18,cs.CL,The first three authors contributed equally. Our code and data are publicly available at http://reasonwithpal.com/
+2302.04761,tool-use,1.00,Toolformer: Language Models Can Teach Themselves to Use Tools,Timo Schick,8,2023-02-09,cs.CL,
+2303.09014,tool-use,1.00,ART: Automatic multi-step reasoning and tool-use for large language models,Bhargavi Paranjape,6,2023-03-16,cs.CL,
+2303.17580,tool-use,1.00,HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face,Yongliang Shen,6,2023-03-30,cs.CL,
+2304.08244,tool-use,1.00,API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs,Minghao Li,9,2023-04-14,cs.CL,EMNLP 2023
+2305.15334,tool-use,1.00,Gorilla: Large Language Model Connected with Massive APIs,Shishir G. Patil,4,2023-05-24,cs.CL,
+2307.16789,tool-use,1.00,ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs,Yujia Qin,19,2023-07-31,cs.AI,
+2503.23278,tool-use,1.00,"Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",Xinyi Hou,4,2025-03-30,cs.CR,
+2505.02279,tool-use,1.00,"A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)",Abul Ehtesham,4,2025-05-04,cs.AI,
+2002.08909,rag,1.00,REALM: Retrieval-Augmented Language Model Pre-Training,Kelvin Guu,5,2020-02-10,cs.CL,
+2004.04906,rag,1.00,Dense Passage Retrieval for Open-Domain Question Answering,Vladimir Karpukhin,8,2020-04-10,cs.CL,EMNLP 2020
+2005.11401,rag,1.00,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,Patrick Lewis,12,2020-05-22,cs.CL,Accepted at NeurIPS 2020
+2112.04426,rag,1.00,Improving language models by retrieving from trillions of tokens,Sebastian Borgeaud,28,2021-12-08,cs.CL,Fix incorrect reported numbers in Table 14
+2212.10496,rag,1.00,Precise Zero-Shot Dense Retrieval without Relevance Labels,Luyu Gao,4,2022-12-20,cs.IR,
+2212.10509,rag,1.00,Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions,Harsh Trivedi,4,2022-12-20,cs.CL,ACL'23 Camera Ready
+2305.06983,rag,1.00,Active Retrieval Augmented Generation,Zhengbao Jiang,9,2023-05-11,cs.CL,EMNLP 2023
+2307.03172,rag,1.00,Lost in the Middle: How Language Models Use Long Contexts,Nelson F. Liu,7,2023-07-06,cs.CL,"18 pages, 16 figures. Accepted for publication in Transactions of the Association for Computational Linguistics (TACL), 2023"
+2309.15217,rag,1.00,Ragas: Automated Evaluation of Retrieval Augmented Generation,Shahul Es,4,2023-09-26,cs.CL,Reference-free (not tied to having ground truth available) evaluation framework for retrieval agumented generation
+2310.11511,rag,1.00,"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",Akari Asai,5,2023-10-17,cs.CL,"30 pages, 2 figures, 12 tables"
+2312.10997,rag,1.00,Retrieval-Augmented Generation for Large Language Models: A Survey,Yunfan Gao,10,2023-12-18,cs.CL,Ongoing Work
+2401.15884,rag,1.00,Corrective Retrieval Augmented Generation,Shi-Qi Yan,4,2024-01-29,cs.CL,"Update results, add more analysis, and fix typos"
+2401.18059,rag,1.00,RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval,Parth Sarthi,6,2024-01-31,cs.CL,
+2404.16130,rag,1.00,From Local to Global: A Graph RAG Approach to Query-Focused Summarization,Darren Edge,10,2024-04-24,cs.CL,
+2501.09136,rag,1.00,Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG,Aditi Singh,5,2025-01-15,cs.AI,
+2503.09516,rag,1.00,Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning,Bowen Jin,8,2025-03-12,cs.CL,31 pages
+2303.17760,multi-agent,1.00,"CAMEL: Communicative Agents for ""Mind"" Exploration of Large Language Model Society",Guohao Li,5,2023-03-31,cs.AI,"Accepted at NeurIPS'2023, 77 pages, project website: https://www.camel-ai.org, github repository: https://github.com/camel-ai/camel"
+2304.03442,multi-agent,1.00,Generative Agents: Interactive Simulacra of Human Behavior,Joon Sung Park,6,2023-04-07,cs.HC,
+2305.14325,multi-agent,1.00,Improving Factuality and Reasoning in Language Models through Multiagent Debate,Yilun Du,5,2023-05-23,cs.CL,Project Webpage and Code: https://composable-models.github.io/llm_debate/
+2307.07924,multi-agent,0.92,ChatDev: Communicative Agents for Software Development,Chen Qian,14,2023-07-16,cs.SE,Accepted to ACL 2024; https://github.com/OpenBMB/ChatDev
+2308.00352,multi-agent,1.00,MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework,Sirui Hong,15,2023-08-01,cs.AI,
+2308.08155,multi-agent,1.00,AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation,Qingyun Wu,14,2023-08-16,cs.AI,"43 pages (10 pages for the main text, 3 pages for references, and 30 pages for appendices)"
+2308.10848,multi-agent,1.00,AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors,Weize Chen,16,2023-08-21,cs.CL,Under review. Code at https://github.com/OpenBMB/AgentVerse/
+2402.01680,multi-agent,1.00,Large Language Model based Multi-Agents: A Survey of Progress and Challenges,Taicheng Guo,8,2024-01-21,cs.CL,This work is ongoing and we welcome your contribution!
+2406.04692,multi-agent,1.00,Mixture-of-Agents Enhances Large Language Model Capabilities,Junlin Wang,5,2024-06-07,cs.CL,
+2503.13657,multi-agent,1.00,Why Do Multi-Agent LLM Systems Fail?,Mert Cemri,13,2025-03-17,cs.AI,ArXiv v3
+2305.10250,memory,1.00,MemoryBank: Enhancing Large Language Models with Long-Term Memory,Wanjun Zhong,5,2023-05-17,cs.CL,10 pages
+2308.10144,memory,1.00,ExpeL: LLM Agents Are Experiential Learners,Andrew Zhao,6,2023-08-20,cs.LG,Accepted by the 38th Annual AAAI Conference on Artificial Intelligence (AAAI-24)
+2309.02427,memory,1.00,Cognitive Architectures for Language Agents,Theodore R. Sumers,4,2023-09-05,cs.AI,"v3 is TMLR camera ready version. 19 pages of main content, 5 figures. The first two authors contributed equally, order decided by coin flip. A CoALA-based repo of recent work on language agents: https://github.com/ysymyth/awesome-language-agents"
+2310.08560,memory,1.00,MemGPT: Towards LLMs as Operating Systems,Charles Packer,7,2023-10-12,cs.AI,Code and data available at https://research.memgpt.ai
+2409.07429,memory,1.00,Agent Workflow Memory,Zora Zhiruo Wang,4,2024-09-11,cs.CL,
+2502.12110,memory,1.00,A-MEM: Agentic Memory for LLM Agents,Wujiang Xu,6,2025-02-17,cs.CL,Advances in Neural Information Processing Systems (NeurIPS 2025)
+2504.19413,memory,1.00,Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory,Prateek Chhikara,5,2025-04-28,cs.CL,
+2201.07207,planning,1.00,Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents,Wenlong Huang,4,2022-01-18,cs.LG,Project website at https://huangwl18.github.io/language-planner
+2204.01691,planning,1.00,"Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",Michael Ahn,45,2022-04-04,cs.RO,"See website at https://say-can.github.io/ V1. Initial Upload. V2. Added PaLM results. Added study about new capabilities (drawer manipulation, chain of thought prompting, multilingual instructions). Added an ablation study of language model size. Added an open-source version of \algname on a simulated tabletop environment. Improved readability"
+2207.05608,planning,1.00,Inner Monologue: Embodied Reasoning through Planning with Language Models,Wenlong Huang,17,2022-07-12,cs.RO,Project website: https://innermonologue.github.io
+2304.11477,planning,1.00,LLM+P: Empowering Large Language Models with Optimal Planning Proficiency,Bo Liu,7,2023-04-22,cs.AI,
+2305.15771,planning,1.00,On the Planning Abilities of Large Language Models : A Critical Investigation,Karthik Valmeekam,4,2023-05-25,cs.AI,NeurIPS 2023 Spotlight. arXiv admin note: substantial text overlap with arXiv:2206.10498
+2305.16291,planning,1.00,Voyager: An Open-Ended Embodied Agent with Large Language Models,Guanzhi Wang,8,2023-05-25,cs.AI,Project website and open-source codebase: https://voyager.minedojo.org/
+2311.05772,planning,1.00,ADaPT: As-Needed Decomposition and Planning with Language Models,Archiki Prasad,7,2023-11-08,cs.AI,NAACL 2024 (findings) camera-ready. Project Page: https://allenai.github.io/adaptllm
+2402.02716,planning,1.00,Understanding the planning of LLM agents: A survey,Xu Huang,9,2024-02-05,cs.AI,"9 pages, 2 tables, 2 figures"
+2207.01206,benchmarks,1.00,WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents,Shunyu Yao,4,2022-07-04,cs.CL,"Project page with code, data, demos: https://webshop-pnlp.github.io. v3 is NeurIPS camera ready version. v4 fixes the choice oracle result as per https://github.com/princeton-nlp/WebShop/issues/15"
+2306.05685,benchmarks,1.00,Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,Lianmin Zheng,13,2023-06-09,cs.CL,NeurIPS 2023 Datasets and Benchmarks Track
+2306.06070,benchmarks,1.00,Mind2Web: Towards a Generalist Agent for the Web,Xiang Deng,8,2023-06-09,cs.CL,Website: https://osu-nlp-group.github.io/Mind2Web. Updated with supplementary material. NeurIPS'23 Spotlight
+2307.13854,benchmarks,1.00,WebArena: A Realistic Web Environment for Building Autonomous Agents,Shuyan Zhou,12,2023-07-25,cs.AI,"Our code, data, environment reproduction resources, and video demonstrations are publicly available at https://webarena.dev/"
+2308.03688,benchmarks,1.00,AgentBench: Evaluating LLMs as Agents,Xiao Liu,22,2023-08-07,cs.AI,Published in ICLR 2024
+2310.06770,benchmarks,1.00,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,Carlos E. Jimenez,7,2023-10-10,cs.CL,"Data, code, and leaderboard are available at https://www.swebench.com ICLR 2024, https://openreview.net/forum?id=VTF8yNQM66"
+2311.12983,benchmarks,1.00,GAIA: a benchmark for General AI Assistants,Grégoire Mialon,6,2023-11-21,cs.CL,
+2404.07972,benchmarks,1.00,OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments,Tianbao Xie,17,2024-04-11,cs.AI,"51 pages, 21 figures"
+2406.12045,benchmarks,0.97,$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains,Shunyu Yao,4,2024-06-17,cs.AI,
+2107.03374,coding,1.00,Evaluating Large Language Models Trained on Code,Mark Chen,58,2021-07-07,cs.LG,"corrected typos, added references, added authors, added acknowledgements"
+2304.05128,coding,1.00,Teaching Large Language Models to Self-Debug,Xinyun Chen,4,2023-04-11,cs.CL,
+2312.13010,coding,1.00,AgentCoder: Multi-Agent-based Code Generation with Iterative Testing and Optimisation,Dong Huang,6,2023-12-20,cs.CL,"24 pages, 12 figures"
+2401.08500,coding,1.00,Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering,Tal Ridnik,3,2024-01-16,cs.LG,
+2402.01030,coding,1.00,Executable Code Actions Elicit Better LLM Agents,Xingyao Wang,7,2024-02-01,cs.CL,"Accepted by ICML 2024; Code, data, model, and demo are available at https://github.com/xingyaoww/code-act"
+2405.15793,coding,1.00,SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering,John Yang,7,2024-05-06,cs.SE,"Code, data, and demo available at https://swe-agent.com"
+2407.01489,coding,1.00,Agentless: Demystifying LLM-based Software Engineering Agents,Chunqiu Steven Xia,4,2024-07-01,cs.SE,
+2407.16741,coding,1.00,OpenHands: An Open Platform for AI Software Developers as Generalist Agents,Xingyao Wang,24,2024-07-23,cs.SE,Accepted by ICLR 2025; Code: https://github.com/All-Hands-AI/OpenHands
+2302.07842,survey,1.00,Augmented Language Models: a Survey,Grégoire Mialon,13,2023-02-15,cs.CL,
+2308.11432,survey,1.00,A Survey on Large Language Model based Autonomous Agents,Lei Wang,13,2023-08-22,cs.AI,"Correcting several typos, 35 pages, 5 figures, 3 tables"
+2309.07864,survey,1.00,The Rise and Potential of Large Language Model Based Agents: A Survey,Zhiheng Xi,29,2023-09-14,cs.AI,"86 pages, 12 figures"
+2302.12173,safety,1.00,Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection,Kai Greshake,6,2023-02-23,cs.CR,
+2309.15817,safety,1.00,Identifying the Risks of LM Agents with an LM-Emulated Sandbox,Yangjun Ruan,9,2023-09-25,cs.AI,
+2403.02691,safety,1.00,InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents,Qiusi Zhan,4,2024-03-05,cs.CL,"36 pages, 6 figures, 13 tables (ACL 2024 Findings)"
+2406.13352,safety,1.00,AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents,Edoardo Debenedetti,6,2024-06-19,cs.CR,Updated version after fixing a bug in the Llama implementation and updating the travel suite
+2610.17953,reasoning,1.00,Agent-Reflex: Teaching Language Agents to Act Reflectively,Guanting Dong,12,2026-10-13,cs.CL,Working in progress
+2603.15726,rag,1.00,MiroThinker-1.7 & H1: Towards Heavy-Duty Research Agents via Verification, MiroMind Team,44,2026-03-16,cs.CL,23 pages
+2609.02750,multi-agent,1.00,Bilevel Coordinated Reflection: A Game-Theoretic Approach to Multi-Agent LLM Systems,Yihang Chen,6,2026-09-02,cs.AI,
+2606.24775,memory,1.00,Are We Ready For An Agent-Native Memory System?,Wei Zhou,8,2026-06-23,cs.CL,Paper list available at: https://github.com/OpenDataBox/awesome-agent-memory. Source code available at: https://github.com/OpenDataBox/MemoryData
+2603.13594,benchmarks,1.00,EnterpriseOps-Gym: Environments and Evaluations for Stateful Agentic Planning and Tool Use in Enterprise Settings,Shiva Krishna Reddy Malay,9,2026-03-13,cs.AI,
+2605.09131,tool-use,1.00,MCP-Cosmos: World Model-Augmented Agents for Complex Task Execution in MCP Environments,Giridhar Ganapavarapu,2,2026-05-09,cs.AI,
+2602.03442,rag,1.00,A-RAG: Scaling Agentic Retrieval-Augmented Generation via Hierarchical Retrieval Interfaces,Mingxuan Du,7,2026-02-03,cs.CL,"18 pages, 8 figures"
+2607.23884,tool-use,1.00,A Comparative Study of MCP and A2A for Inter-Agent Coordination in LLM-Based Systems,Ionut Predoaia,5,2026-07-26,cs.MA,18 pages

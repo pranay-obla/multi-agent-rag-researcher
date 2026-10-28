@@ -1,0 +1,10 @@
+# Local development: runtime deps + corpus ingestion + tests. Not installed in the container.
+-r requirements.txt
+
+# Corpus pipeline (scripts/download_pdfs.py, src/rag/chunking.py, src/data/build_db.py)
+pymupdf==2.0
+langchain-text-splitters==1.1.3
+
+# Tests
+pytest==9.1.1
+pytest-asyncio==1.4.0

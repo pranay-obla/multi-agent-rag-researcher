@@ -1,0 +1,11 @@
+.env
+data/pdfs/
+chroma_index/
+chroma_index_old/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.zip
+.claude/
+.venv/
+.venv-eval/

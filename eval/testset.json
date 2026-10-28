@@ -1,0 +1,282 @@
+[
+ {
+  "id": "R01",
+  "topic": "reasoning",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "In ReAct, how is the agent's action space extended, and what does a 'thought' do?",
+  "reference": "ReAct augments the agent's action space with the space of language (A-hat = A ∪ L). An action in the language space is a thought, or reasoning trace: it does not affect the external environment and produces no observation. Instead, a thought composes useful information by reasoning over the current context and updates the context to support future reasoning or acting, for example by decomposing goals, tracking progress or handling exceptions. In the paper, a frozen PaLM-540B is prompted with few-shot examples to generate both actions and thoughts.",
+  "sources": ["[arXiv:2210.03629, 2 Reac T: Synergizing Reasoning + Acting, p.3]"],
+  "gold_chunks": ["2210.03629#011", "2210.03629#012"]
+ },
+ {
+  "id": "R02",
+  "topic": "reasoning",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "How does Reflexion improve a language agent without updating model weights, and what HumanEval result does it report?",
+  "reference": "Reflexion reinforces language agents through linguistic feedback instead of weight updates: the agent verbally reflects on task feedback signals and keeps its reflective text in an episodic memory buffer to make better decisions in later trials. The feedback can be scalar values or free-form language, from external or internally simulated sources. Reflexion reaches 91% pass@1 on HumanEval, above the previous state of the art, GPT-4, at 80%.",
+  "sources": ["[arXiv:2303.11366, Front matter, p.1]"],
+  "gold_chunks": ["2303.11366#000"]
+ },
+ {
+  "id": "R03",
+  "topic": "tool-use",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "How does Toolformer decide which sampled API calls to keep in its training data?",
+  "reference": "Toolformer samples candidate API calls with in-context prompts, executes them, and filters them with a self-supervised loss. It compares the weighted cross-entropy loss over the following tokens when the API call and its result are given as a prefix (L+) with the minimum of the losses for making no call or making the call without its result (L-). A call is kept only if L- minus L+ is at least the filtering threshold tau_f, meaning the call and its result reduce the loss by at least tau_f. The model is then fine-tuned on the dataset augmented with the kept calls.",
+  "sources": ["[arXiv:2302.04761, 2 Approach, p.3]"],
+  "gold_chunks": ["2302.04761#004", "2302.04761#006"]
+ },
+ {
+  "id": "R04",
+  "topic": "tool-use",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What trade-off does the comparative study of MCP and A2A find for inter-agent coordination?",
+  "reference": "Implementing the same software engineering task with both protocols, the study finds that MCP can support inter-agent coordination in constrained LLM-based systems with a comparatively lightweight implementation and lower coordination complexity, but conversational state management and task lifecycle handling must be implemented explicitly at the application layer. A2A provides richer native support for stateful, multi-turn coordination through protocol-level task and lifecycle abstractions, at the cost of substantially greater implementation and coordination complexity. The authors present these as design observations from an experience report, not general claims that one protocol is superior.",
+  "sources": ["[arXiv:2607.23884, Front matter, p.1]"],
+  "gold_chunks": ["2607.23884#000"]
+ },
+ {
+  "id": "R05",
+  "topic": "rag",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "How does Self-RAG get reflection tokens into its generator's training data, and why does that reduce training overhead?",
+  "reference": "Reflection tokens are inserted offline into the training corpus by a trained critic model, so no critic model has to be hosted during training, which reduces overhead. The critic model is partly supervised on input, output and reflection-token data collected by prompting GPT-4. The generator LM is then trained with ordinary next-token prediction on text interleaved with reflection tokens and retrieved passages, using an expanded vocabulary.",
+  "sources": ["[arXiv:2310.11511, 1 Introduction, p.2]"],
+  "gold_chunks": ["2310.11511#004"]
+ },
+ {
+  "id": "R06",
+  "topic": "rag",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "According to 'Lost in the Middle', how does the position of relevant information in a long context affect language model performance?",
+  "reference": "Performance follows a U-shaped curve: it is highest when the relevant information is at the very beginning (primacy bias) or the end (recency bias) of the input context, and it degrades significantly when models must use information in the middle of long contexts, even for explicitly long-context models. The study uses multi-document question answering and key-value retrieval, with models including MPT-30B-Instruct, LongChat-13B (16K), GPT-3.5-Turbo and Claude-1.3.",
+  "sources": ["[arXiv:2307.03172, Front matter, p.1]", "[arXiv:2307.03172, 1 Introduction, p.2]"],
+  "gold_chunks": ["2307.03172#000", "2307.03172#001", "2307.03172#002"]
+ },
+ {
+  "id": "R07",
+  "topic": "rag",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "In Corrective RAG (CRAG), what does the retrieval evaluator decide, and what happens for each outcome?",
+  "reference": "A lightweight retrieval evaluator, a fine-tuned T5-large of about 0.77B parameters, scores the relevance of each retrieved document to the query, and the scores are turned into one of three confidence levels that trigger an action. Correct: the retrieved documents are refined into knowledge strips through decomposition, filtering and recomposition. Incorrect: the retrieved documents are discarded and web search with a rewritten query is used instead. Ambiguous: the refined internal knowledge and the external web knowledge are combined. Any generator can then produce the answer.",
+  "sources": ["[arXiv:2401.15884, 4.1 Overview of Model Inference, p.3]", "[arXiv:2401.15884, 4.2 Retrieval Evaluator, p.4]"],
+  "gold_chunks": ["2401.15884#007", "2401.15884#009", "2401.15884#010"]
+ },
+ {
+  "id": "R08",
+  "topic": "rag",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "How does HyDE perform zero-shot dense retrieval without relevance labels?",
+  "reference": "HyDE has an instruction-following language model (InstructGPT) generate a hypothetical document for the query, encodes that document with an unsupervised contrastive encoder (Contriever), and retrieves real documents that are similar in this document-only embedding space. No model is trained: the generative model and the contrastive encoder are used as they are, and the only supervision is in the instruction tuning of the LLM.",
+  "sources": ["[arXiv:2212.10496, 1 Introduction, p.2]", "[arXiv:2212.10496, 3.1 Preliminaries, p.3]"],
+  "gold_chunks": ["2212.10496#004", "2212.10496#007"]
+ },
+ {
+  "id": "R09",
+  "topic": "rag",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "Which three quality aspects does the RAGAS paper propose for evaluating RAG systems without reference answers?",
+  "reference": "Faithfulness: the claims in the answer should be inferable from the retrieved context. Answer Relevance: the answer should address the question that was actually asked. Context Relevance: the retrieved context should be focused and contain as little irrelevant information as possible. All three are measured by prompting an LLM; the paper's experiments use gpt-3.5-turbo-16k.",
+  "sources": ["[arXiv:2309.15217, 3 Evaluation Strategies, p.2]"],
+  "gold_chunks": ["2309.15217#005"]
+ },
+ {
+  "id": "R10",
+  "topic": "rag",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What retrieval tools does A-RAG expose to the agent, and what problem with existing RAG systems does it address?",
+  "reference": "A-RAG exposes three hierarchical retrieval tools directly to the model: keyword_search, semantic_search and chunk_read, so the agent can adaptively search and read information at multiple granularities. It addresses the fact that existing RAG systems either retrieve passages in a single shot and concatenate them into the input, or have the model execute a predefined workflow step by step, and neither lets the model take part in retrieval decisions. On open-domain QA benchmarks, A-RAG outperforms existing approaches with comparable or fewer retrieved tokens.",
+  "sources": ["[arXiv:2602.03442, Front matter, p.1]"],
+  "gold_chunks": ["2602.03442#000"]
+ },
+ {
+  "id": "R11",
+  "topic": "multi-agent",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What are the three failure categories in the MAST taxonomy, and how was the taxonomy built?",
+  "reference": "MAST groups 14 failure modes into three categories: system design issues, inter-agent misalignment, and task verification. It was developed by analyzing 150 traces with expert human annotators and validated by high inter-annotator agreement (kappa = 0.88). The accompanying MAST-Data dataset has more than 1600 annotated traces from 7 popular multi-agent frameworks, and an LLM-as-a-Judge pipeline makes annotation scalable.",
+  "sources": ["[arXiv:2503.13657, Front matter, p.1]"],
+  "gold_chunks": ["2503.13657#000"]
+ },
+ {
+  "id": "R12",
+  "topic": "multi-agent",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "In Generative Agents, which three scores does memory retrieval combine, and how is each one computed?",
+  "reference": "Retrieval combines recency, importance and relevance. Recency is an exponential decay over the number of sandbox game hours since the memory was last retrieved, with a decay factor of 0.995. Importance is an integer from 1 (purely mundane) to 10 (extremely poignant) that the language model assigns when the memory is created. Relevance is the cosine similarity between the embedding of the memory's text description and the embedding of the query memory.",
+  "sources": ["[arXiv:2304.03442, 4.1 Memory and Retrieval, p.9]"],
+  "gold_chunks": ["2304.03442#022"]
+ },
+ {
+  "id": "R13",
+  "topic": "memory",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "How is MemGPT's main context organized, and how does it relate to the operating-system analogy?",
+  "reference": "MemGPT treats the LLM's context window like main memory (RAM) and external context, the archival and recall storage, like disk, and it uses function calls to move data between them (virtual context management). The main context, which is the prompt tokens, has three contiguous sections: read-only system instructions that describe the control flow, the memory levels and how to use the functions; a fixed-size read/write working context that can only be written through MemGPT function calls and stores key facts about the user and the agent's persona; and a FIFO queue with a rolling history of messages, whose first entry is a recursive summary of messages evicted from the queue.",
+  "sources": ["[arXiv:2310.08560, 2. MemGPT (MemoryGPT), p.2]", "[arXiv:2310.08560, 2.1. Main context (prompt tokens), p.2]"],
+  "gold_chunks": ["2310.08560#004", "2310.08560#005"]
+ },
+ {
+  "id": "R14",
+  "topic": "planning",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "How does SayCan choose which skill a robot should execute next?",
+  "reference": "SayCan scores each skill by multiplying two probabilities: the language model's probability that the skill's text description is a valid next step for the instruction, p(l_pi | i), called task-grounding, and the skill's affordance (value) function, the probability that the skill succeeds from the current state, p(c_pi | s, l_pi), called world-grounding. The value functions are learned with RL on sparse-reward tasks, so they act as affordance functions. Planning proceeds iteratively: a skill is selected, appended to the instruction, and the next skill is chosen.",
+  "sources": ["[arXiv:2204.01691, 3 SayCan: Do As I Can, Not As I Say, p.3]", "[arXiv:2204.01691, 2 Preliminaries, p.3]"],
+  "gold_chunks": ["2204.01691#005", "2204.01691#006", "2204.01691#008"]
+ },
+ {
+  "id": "R15",
+  "topic": "benchmarks",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What does SWE-bench consist of, and how well did the best model do in the original paper?",
+  "reference": "SWE-bench has 2,294 software engineering problems drawn from real GitHub issues and their corresponding pull requests across 12 popular Python repositories. Given a codebase and an issue description, a model must edit the codebase to resolve the issue, which often requires coordinated changes across multiple functions, classes and files. The best model in the paper, Claude 2, resolved only 1.96% of the issues.",
+  "sources": ["[arXiv:2310.06770, Abstract, p.1]"],
+  "gold_chunks": ["2310.06770#001"]
+ },
+ {
+  "id": "R16",
+  "topic": "coding",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What agents make up AgentCoder, and how do they work together?",
+  "reference": "AgentCoder has three agents: a programmer agent that generates code, a test designer agent that generates test cases for that code, and a test executor agent that runs the code with the test cases and writes feedback to the programmer agent so it can refine the code. With GPT-4 it reports 96.3% pass@1 on HumanEval and 91.8% on MBPP with token overheads of 56.9K and 66.3K, while the previous state of the art reaches 90.2% and 78.9% with overheads of 138.2K and 206.5K.",
+  "sources": ["[arXiv:2312.13010, Front matter, p.1]"],
+  "gold_chunks": ["2312.13010#000"]
+ },
+ {
+  "id": "R17",
+  "topic": "survey",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What modules make up the unified agent architecture framework in 'A Survey on Large Language Model based Autonomous Agents'?",
+  "reference": "The framework has four modules: a profiling module that identifies the agent's role and is usually written into the prompt; a memory module and a planning module that place the agent in a dynamic environment so it can recall past behaviour and plan future actions; and an action module that translates the agent's decisions into specific outputs. The profiling module influences the memory and planning modules, and those three together influence the action module.",
+  "sources": ["[arXiv:2308.11432, 2 LLM-based Autonomous Agent Construction, p.4]"],
+  "gold_chunks": ["2308.11432#004"]
+ },
+ {
+  "id": "R18",
+  "topic": "safety",
+  "kind": "research",
+  "expected_plan": ["research"],
+  "question": "What does AgentDojo contain, and how does it differ from a static benchmark?",
+  "reference": "AgentDojo is an evaluation framework for agents that execute tools over untrusted data. It is not a static test suite but an extensible environment for designing and evaluating new agent tasks, defenses and adaptive attacks. Its first version has 97 realistic tasks, such as managing an email client, navigating an e-banking website or making travel bookings, and 629 security test cases. The authors find that state-of-the-art LLMs fail many tasks even without attacks, and that existing prompt injection attacks break some security properties but not all.",
+  "sources": ["[arXiv:2406.13352, Front matter, p.1]"],
+  "gold_chunks": ["2406.13352#000"]
+ },
+ {
+  "id": "S01",
+  "topic": "benchmarks",
+  "kind": "summary",
+  "expected_plan": ["summary"],
+  "question": "Summarize the paper \"GAIA: a benchmark for General AI Assistants\".",
+  "reference": "GAIA is a benchmark for general AI assistants made of real-world questions that require fundamental abilities such as reasoning, multi-modality handling, web browsing and tool use. The questions are conceptually simple for humans but hard for AI systems: human respondents score 92% versus 15% for GPT-4 with plugins. Instead of targeting tasks that are ever harder for humans, GAIA argues that progress toward AGI depends on matching average human robustness on such questions. The authors created 466 questions with answers and keep the answers to 300 of them private to power a leaderboard.",
+  "sources": ["[arXiv:2311.12983, Front matter, p.1]", "[arXiv:2311.12983, 1 Introduction, p.1]"],
+  "gold_chunks": ["2311.12983#000", "2311.12983#001"]
+ },
+ {
+  "id": "S02",
+  "topic": "coding",
+  "kind": "summary",
+  "expected_plan": ["summary"],
+  "question": "Summarize the paper \"Agentless: Demystifying LLM-based Software Engineering Agents\".",
+  "reference": "Agentless asks whether complex autonomous agents are really needed for software development tasks. Instead of letting the LLM decide future actions or operate complex tools, it uses a simple three-phase process: localization, repair and patch validation. On SWE-bench Lite it achieved the highest performance among open-source software agents (32.00%, 96 correct fixes) at low cost ($0.70). The authors also manually classified SWE-bench Lite problems, found problems with exact ground-truth patches or insufficient or misleading issue descriptions, and built SWE-bench Lite-S by excluding them. They argue that agent-based approaches suffer from complex tool usage and design, lack of control in decision planning, and limited ability to self-reflect.",
+  "sources": ["[arXiv:2407.01489, Front matter, p.1]", "[arXiv:2407.01489, 1 Introduction, p.2]"],
+  "gold_chunks": ["2407.01489#000", "2407.01489#002"]
+ },
+ {
+  "id": "D01",
+  "topic": "metadata",
+  "kind": "data",
+  "expected_plan": ["data"],
+  "question": "How many papers in the corpus are tagged with the rag topic?",
+  "reference": "18 papers in the corpus have the topic rag.",
+  "sources": ["sql: papers.topic"],
+  "gold_chunks": []
+ },
+ {
+  "id": "D02",
+  "topic": "metadata",
+  "kind": "data",
+  "expected_plan": ["data"],
+  "question": "How many papers in the corpus were first published on arXiv in each year?",
+  "reference": "2020: 3 papers, 2021: 3, 2022: 12, 2023: 45, 2024: 16, 2025: 7 and 2026: 8, for 94 papers in total.",
+  "sources": ["sql: papers.year"],
+  "gold_chunks": []
+ },
+ {
+  "id": "D03",
+  "topic": "metadata",
+  "kind": "data",
+  "expected_plan": ["data"],
+  "question": "Which three papers have the most chunks in the RAG index?",
+  "reference": "'The Rise and Potential of Large Language Model Based Agents: A Survey' (2309.07864) has the most chunks with 111, followed by 'Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG' (2501.09136) with 70 and 'Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions' (2503.23278) with 69.",
+  "sources": ["sql: papers.n_chunks"],
+  "gold_chunks": []
+ },
+ {
+  "id": "M01",
+  "topic": "safety",
+  "kind": "multi",
+  "expected_plan": ["data", "research"],
+  "question": "How many safety papers are in the corpus, and what two kinds of attack intention does InjecAgent test?",
+  "reference": "There are 4 papers tagged safety: 'Not what you've signed up for' on indirect prompt injection (2302.12173), 'Identifying the Risks of LM Agents with an LM-Emulated Sandbox' (2309.15817), InjecAgent (2403.02691) and AgentDojo (2406.13352). InjecAgent groups attack intentions into direct harm to users and exfiltration of private data. It has 1,054 test cases covering 17 user tools and 62 attacker tools, and ReAct-prompted GPT-4 is vulnerable to the attacks 24% of the time.",
+  "sources": ["sql: papers.topic", "[arXiv:2403.02691, Front matter, p.1]"],
+  "gold_chunks": ["2403.02691#000"]
+ },
+ {
+  "id": "M02",
+  "topic": "benchmarks",
+  "kind": "multi",
+  "expected_plan": ["data", "research"],
+  "question": "Which benchmark papers in the corpus were first published in 2024, and what reliability metric does tau-bench introduce?",
+  "reference": "Two benchmark papers are from 2024: OSWorld (2404.07972) and tau-bench (2406.12045). Tau-bench introduces the pass^k metric to evaluate how reliably an agent behaves over multiple trials of the same task. It evaluates a conversation by comparing the final database state with the annotated goal state; even gpt-4o succeeds on fewer than 50% of tasks, and pass^8 is below 25% in the retail domain.",
+  "sources": ["sql: papers.topic, papers.year", "[arXiv:2406.12045, Front matter, p.1]"],
+  "gold_chunks": ["2406.12045#000"]
+ },
+ {
+  "id": "U01",
+  "topic": "reasoning",
+  "kind": "unanswerable",
+  "expected_plan": ["research"],
+  "question": "What success rate does the ReAct paper report on the GAIA benchmark?",
+  "reference": "The corpus does not contain this: the ReAct paper does not report results on GAIA. ReAct is evaluated on question answering, fact verification, a text game and web navigation, and GAIA was published later, in November 2023.",
+  "sources": [],
+  "gold_chunks": []
+ },
+ {
+  "id": "U02",
+  "topic": "tool-use",
+  "kind": "unanswerable",
+  "expected_plan": ["research"],
+  "question": "What pass rate does Toolformer achieve on SWE-bench?",
+  "reference": "The corpus does not contain this: Toolformer, a 6.7B-parameter GPT-J model fine-tuned to call tools, is not evaluated on SWE-bench, which was introduced later, in October 2023.",
+  "sources": [],
+  "gold_chunks": []
+ },
+ {
+  "id": "U03",
+  "topic": "rag",
+  "kind": "unanswerable",
+  "expected_plan": ["research"],
+  "question": "What accuracy does Self-RAG report on the OSWorld benchmark?",
+  "reference": "The corpus does not contain this: Self-RAG does not report results on OSWorld. It is evaluated on six tasks, including reasoning and long-form generation, and OSWorld was published later, in April 2024.",
+  "sources": [],
+  "gold_chunks": []
+ }
+]

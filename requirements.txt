@@ -1,0 +1,32 @@
+# Runtime dependencies (what the Cloud Run container installs). Exact pins, for repeatable builds.
+# Versions are the ones the app was built and tested with (2026-10-21).
+
+# Orchestration
+langgraph==1.2.16
+langgraph-checkpoint==4.3.0
+langchain==1.4.6
+langchain-core==1.6.12
+
+# LLM providers (routing between them: src/agents/router.py)
+langchain-openai==1.7.2
+openai==3.35.1
+langchain-anthropic==1.7.6
+anthropic==1.15.0
+
+# Live web search: Tavily Remote MCP (Streamable HTTP)
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+
+# RAG: embedded Chroma index + token counting
+chromadb==1.5.9
+tiktoken==0.14.0
+
+# API server
+fastapi==0.150.0
+uvicorn==0.54.0
+httpx==0.28.1
+python-dotenv==1.2.4
+
+# Durable conversation state on Cloud Run (STATE_BACKEND=firestore)
+langgraph-checkpoint-firestore==0.4.0
+google-cloud-firestore==2.34.1
