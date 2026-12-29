@@ -308,3 +308,8 @@ The [notes](notes/) record what I tried along the way, including the parts that 
 
 Built with LangGraph, LangChain, Chroma, FastAPI, RAGAS and langchain-mcp-adapters. Conversation storage uses the
 community package `langgraph-checkpoint-firestore`.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The paper text in `data/` and `notes/` comes from arXiv and
+belongs to its authors, so the MIT License doesn't cover it.
