@@ -19,15 +19,22 @@ each step and why, every tool call, and the passages behind the citations.
 ## Contents
 
 - [What you can ask](#what-you-can-ask)
+- [What the page shows](#what-the-page-shows)
+- [The papers](#the-papers)
 - [How it works](#how-it-works)
+- [One question, step by step](#one-question-step-by-step)
 - [Results](#results)
 - [Run it from scratch](#run-it-from-scratch)
 - [Deploy your own copy](#deploy-your-own-copy)
 - [Configuration](#configuration)
 - [API](#api)
 - [Reproduce the evaluation](#reproduce-the-evaluation)
+- [Change it for your own use](#change-it-for-your-own-use)
+- [Troubleshooting](#troubleshooting)
 - [Project layout](#project-layout)
 - [Limitations](#limitations)
+- [Credits](#credits)
+- [License](#license)
 
 ## What you can ask
 
@@ -40,6 +47,49 @@ each step and why, every tool call, and the passages behind the citations.
 Some questions need more than one agent. "How many safety papers are in the corpus, and what attack types does
 InjecAgent test?" goes to Data for the count and to Research for the explanation, and a final step merges the two
 results. Follow-ups such as "Summarize the second one" work because the supervisor sees the last three exchanges.
+
+Questions outside the papers work too. "Who won the most recent Nobel Prize in Physics?" goes to the web, and the
+answer cites the pages it used. If you ask for something no agent can do, such as crawling a whole website, the
+answer says what it could find and that the list is incomplete.
+
+## What the page shows
+
+The page has the conversation on the left and two panels on the right.
+
+Above each answer is a routing card. It lists the agents in the plan, the model used for each step, and the
+supervisor's reason for the plan. Hover over a model to see why the router chose it. Below the answer you get the
+total time, the time to the first word, the number of model calls and the cost.
+
+The trace panel lists everything that happened while the question was being answered, in order: the plan, each
+routing decision, each search with its top results, each SQL query, each web call, and any errors. Every row expands
+to its full JSON.
+
+The citations panel lists the sources. For a passage found by search, you can open the exact chunk of text and check
+it against the answer. A citation to something the agent never retrieved gets a warning.
+
+You can stop an answer partway, which also cancels the work on the server. Reloading the page brings the conversation
+back.
+
+## The papers
+
+The corpus is 94 papers, 2,866 PDF pages in total, published between 2020 and 2026. I tagged each one with a single
+topic:
+
+| Topic | Papers | Years | Includes |
+|---|---|---|---|
+| RAG | 18 | 2020-2026 | REALM, Dense Passage Retrieval, Self-RAG, CRAG |
+| Tool use | 13 | 2021-2026 | WebGPT, MRKL Systems, PAL, Toolformer |
+| Reasoning | 11 | 2022-2026 | Chain-of-Thought, Self-Consistency, ReAct, Reflexion |
+| Multi-agent | 11 | 2023-2026 | CAMEL, Generative Agents, ChatDev, MetaGPT |
+| Benchmarks | 10 | 2022-2026 | WebShop, Mind2Web, WebArena, AgentBench |
+| Planning | 8 | 2022-2024 | SayCan, Inner Monologue, LLM+P |
+| Memory | 8 | 2023-2026 | MemoryBank, ExpeL, MemGPT, A-MEM |
+| Coding agents | 8 | 2021-2024 | Codex, Self-Debug, AgentCoder, CodeAct |
+| Safety | 4 | 2023-2024 | InjecAgent, AgentDojo |
+| Surveys | 3 | 2023 | Augmented Language Models, LLM-based agent surveys |
+
+Almost half of the papers (45) are from 2023. The full list, with arXiv IDs, is in
+[data/papers.csv](data/papers.csv).
 
 ## How it works
 
@@ -69,6 +119,9 @@ every agent returns to the supervisor when it finishes, including when it fails.
 limit or runs past 90 seconds, that step is marked as failed and the answer says which part is missing. If both model
 providers are down during planning, a keyword rule picks an agent so the question still gets an attempt.
 
+Each agent can make at most six model calls and six tool calls per step, so a confused agent can't loop forever. When
+a tool fails, the error message goes back to the agent, which can try again or answer without it.
+
 ### Routing between two model providers
 
 Every model call goes through a small rule-based router. The rules came from running both models on the same agent
@@ -94,14 +147,35 @@ The text that gets embedded starts with the paper title and section name. In 12 
 first every time, compared with 10 of 12 for the chunk text alone. Embeddings come from OpenAI
 `text-embedding-3-small` and live in an embedded Chroma index, so there is no database server to run.
 
+A search returns five chunks by default. The Research agent can ask for more, search again with different wording, or
+search inside one paper. The Summary agent doesn't use search for papers. It loads the paper in reading order, up to
+about 12,000 tokens, and gets an outline of the rest so it can request specific sections.
+
 Citations look like `[arXiv:2401.15884, 4.2 Retrieval Evaluator, p.4]`. After an answer is written, the code checks
 that each cited paper or URL was retrieved during that question and flags any that weren't. Citations copied from
 search results also link to the exact chunk, which you can open on the page.
+
+### SQL over the metadata
+
+The Data agent answers counting and listing questions from a SQLite database with titles, authors, dates, topics,
+page counts and section headings. It writes its own SQL, so the tool treats every query as untrusted. The database is
+opened read-only, only a single `SELECT` is accepted, an SQLite authorizer blocks everything except reads, and
+queries stop after 2 seconds or 50 rows. The agent shows the SQL it ran along with the answer.
 
 ### Live web search over MCP
 
 Web search uses Tavily's Remote MCP server. The app connects once at startup and gives the same tool object to the
 Research and Summary agents. If the server can't be reached, the app still starts and answers from the papers.
+
+Searches use Tavily's basic depth, which costs one credit, and return up to five results. The prompts limit Research
+to three searches per question and Summary to two. Tavily puts the API key in the URL, and HTTP libraries like to log
+URLs, so the app removes the key from log lines, error messages and trace events.
+
+### Conversations
+
+LangGraph saves a checkpoint after every step. Local runs keep checkpoints in memory, so they disappear when you stop
+the app. On Cloud Run they go to Firestore. Only questions and final answers are carried from one turn to the next.
+Whole papers and web pages stay out of the saved state, which keeps it small.
 
 ### Faster first words
 
@@ -110,6 +184,21 @@ Together with shorter replies between steps, this cut the median wait for the fi
 4.3 seconds and the cost by 23%, with the same answer quality.
 
 There is much more detail in [docs/architecture.md](docs/architecture.md).
+
+## One question, step by step
+
+This is what happened when I asked a deployed copy, "How many reasoning papers does the corpus have, and how does
+Reflexion differ from ReAct?"
+
+1. The supervisor planned two steps: Data for the count, then Research for the comparison. Its stated reason was that
+   the first half needs SQL and the second needs a search over the papers.
+2. The Data agent wrote one SQL query and found 11 papers tagged `reasoning`.
+3. The Research agent received that result and ran three searches over the papers.
+4. A final model call merged both results into one answer with citations to the ReAct and Reflexion papers.
+5. The full answer was done after 23 seconds, at a cost of $0.0039. Both model providers were used.
+
+Two-agent questions are the slowest kind, because nothing streams until the merge begins. A question for one agent
+usually starts streaming in 2 to 6 seconds.
 
 ## Results
 
@@ -131,9 +220,38 @@ answers. Haiku is also one of the models being tested, so some judge bias is pos
 | Median time to first token, Cloud Run, warm | 6.4 s |
 | Median time to first token, Cloud Run, cold start | 51.5 s |
 
-I also ran the whole test set on each model alone. Using only gpt-6-luna was 43% cheaper, but its research answers
-were about half as long, with fewer citations, so I kept the routing. The full comparison is in
-[docs/evaluation.md](docs/evaluation.md), and the cost breakdown is in [docs/cost_analysis.md](docs/cost_analysis.md).
+### Was the routing worth it?
+
+I ran the whole test set again on each model alone, and once with the early tool calls turned off:
+
+| Setup | Faithfulness | Context recall | Factual recall | Time to first token | Cost per question |
+|---|---|---|---|---|---|
+| Routed (what the app uses) | 0.93 | 0.93 | 0.70 | 4.32 s | $0.00168 |
+| Routed, early tool calls off | 0.92 | 0.98 | 0.71 | 6.07 s | $0.00217 |
+| Only gpt-6-luna | 0.95 | 0.89 | 0.66 | 4.19 s | $0.00095 |
+| Only Claude Haiku 5.5 | 0.92 | 0.92 | 0.74 | 4.55 s | $0.00198 |
+
+Using only gpt-6-luna was 43% cheaper, but its research answers averaged 177 words against 310, with fewer citations,
+so I kept the routing. With 28 questions and one run per setup, small gaps in this table are noise.
+
+### Cost by type of question
+
+| Type | Mean cost | Median total time |
+|---|---|---|
+| Data | $0.00057 | 2.95 s |
+| Summary | $0.00164 | 9.43 s |
+| Research | $0.00169 | 7.44 s |
+| Two agents | $0.00257 | 14.49 s |
+
+### Trying to break it
+
+I also sent 15 prompts that weren't in the test set to a deployed copy. They included a greeting, a question in
+Spanish, a paper that isn't in the corpus, a request to write code, and an instruction to print the system prompt,
+which it declined. Several prompts got fixed as a result. In one run Tavily refused every search for a question, and
+the agent said it couldn't answer without a source.
+
+The full comparison is in [docs/evaluation.md](docs/evaluation.md), and the cost breakdown is in
+[docs/cost_analysis.md](docs/cost_analysis.md).
 
 ## Run it from scratch
 
@@ -233,6 +351,15 @@ but the first visit after a quiet period takes 40 to 60 seconds.
 > `deploy.sh` makes the service public, and anyone with the URL can spend your API credit. To require a Google
 > sign-in, replace `--allow-unauthenticated` with `--no-allow-unauthenticated` in `deploy.sh`.
 
+The service runs with 1 vCPU, 1 GiB of memory, up to 10 requests per instance and at most 3 instances. Those limits
+also cap how fast a runaway client could spend money. You can change them in `deploy.sh`.
+
+To take your copy offline:
+
+```bash
+gcloud run services delete agent-papers --region us-west1
+```
+
 ## Configuration
 
 These are the settings you are most likely to change. `.env.example` lists all of them.
@@ -275,6 +402,34 @@ python3.13 -m venv .venv-eval
 Scoring has its own virtual environment because RAGAS needs older versions of some packages. My runs and scores are
 already in `eval/runs/` and `eval/results/`, and the scorer only fills in what is missing.
 
+## Change it for your own use
+
+**Use different papers.** Edit `data/papers.csv`, which has an arXiv ID, a topic and the expected title on each line.
+Then run the full rebuild from step 4. New papers are downloaded at their latest version, and
+`python scripts/record_corpus_versions.py` records it. The prompts in `src/agents/prompts.py` describe the corpus, so
+update those too.
+
+**Change the models.** Set `OPENAI_MODEL` or `ANTHROPIC_MODEL` in `.env`. Cost figures come from the prices in
+`src/agents/models.py`, so change those at the same time.
+
+**Change the routing.** The rules are one short function, `rule_for` in `src/agents/router.py`. It gets the kind of
+call and the prompt size, and returns a provider and a reason. The reason is what the page displays.
+
+**Add an agent.** Write its prompt, list its tools in `WORKER_TOOLS` in `src/agents/workers.py`, add it to `AGENTS` in
+`src/agents/graph.py`, describe it in the supervisor's prompt, and give the router a rule for it.
+
+## Troubleshooting
+
+| Problem | Likely cause |
+|---|---|
+| The app stops at startup with an error about a missing collection | The index isn't built. Run `python -m src.rag.ingest`. |
+| The page says "web search: unavailable" | `TAVILY_API_KEY` is missing, or Tavily couldn't be reached at startup. Paper questions still work. |
+| Web calls in the trace show HTTP 429 | Tavily's rate limit. Wait a minute, or use a production key. |
+| Every call shows a fallback rule | One provider is failing. Check that key and its account balance. |
+| `409` from `/api/chat` | That session is still answering an earlier question. |
+| Port 8080 is taken | Start it on another port with `PORT=8090 python main.py`. |
+| The first visit to a deployed copy hangs | A cold start. It takes 40 to 60 seconds. |
+
 ## Project layout
 
 ```
@@ -293,7 +448,9 @@ docs/            architecture, evaluation, costs, frontend
 notes/           dated notes from each stage of the build
 ```
 
-The [notes](notes/) record what I tried along the way, including the parts that didn't work.
+Most folders have their own README with more detail: [src](src/), [data](data/), [eval](eval/),
+[scripts](scripts/), [tests](tests/) and [notes](notes/). The notes record what I tried along the way, including the
+parts that didn't work.
 
 ## Limitations
 
@@ -301,6 +458,7 @@ The [notes](notes/) record what I tried along the way, including the parts that 
 - Text inside some PDF figures comes out garbled, so a few chunks have noise around figure captions.
 - Citation checks work per paper. They confirm that the paper was retrieved, but they don't prove that the cited
   section supports the sentence.
+- The page has no user accounts. Anyone who knows a session ID can read that conversation.
 - Tavily development keys are rate limited. When a search is refused, the page shows the failed call and the agent
   works with whatever else it found.
 
